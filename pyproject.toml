@@ -1,0 +1,54 @@
+[project]
+name = "pado_power_ranger"
+version = "0.1.0"
+description = "The power ranger collects telemetry from hosts running a variety of processors/architectures."
+readme = "README.md"
+authors = [
+    { name = "Rajesh Menon", email = "rajesh@pado.co" }
+]
+license = "LicenseRef-Pado"
+license-files = ["LICENSE"]
+requires-python = ">=3.14"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Private :: Do Not Upload",
+    "Programming Language :: Python :: 3 :: Only",
+]
+dependencies = []
+[dependency-groups]
+docs = [
+]
+test = [
+    "coverage",
+    "pytest",
+]
+dev = [
+    {include-group = "docs"},
+    {include-group = "test"},
+    "pre-commit",
+    "ruff",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.9,<0.10.0"]
+build-backend = "uv_build"
+
+[project.urls]
+Homepage = "https://pado.co/"
+Documentation = "https://pado.co/"
+Changelog = "https://github.com/Pado-AI-Orchestration/pado_power_ranger/blob/HEAD/CHANGELOG.md"
+Repository = "https://github.com/Pado-AI-Orchestration/pado_power_ranger"
+Issues = "https://github.com/Pado-AI-Orchestration/pado_power_ranger/issues"
+
+[tool.pytest.ini_options]
+pythonpath = "src"
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

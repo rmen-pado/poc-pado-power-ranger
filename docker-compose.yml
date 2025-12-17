@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pado_power_ranger:latest
+    container_name: pado_power_ranger
+    restart: unless-stopped
+
+    # Uncomment for development mode (mount source code)
+    # volumes:
+    #   - ./src:/app/src:ro
+
+    # Environment variables
+    environment:
+      - PYTHONUNBUFFERED=1
+
+    # Uncomment if you need to expose ports
+    # ports:
+    #   - "8000:8000"
+
+    # Uncomment if you need a database
+    # depends_on:
+    #   - db
+
+  # Uncomment to add PostgreSQL
+  # db:
+  #   image: postgres:16-alpine
+  #   container_name: pado_power_ranger-db
+  #   restart: unless-stopped
+  #   environment:
+  #     POSTGRES_DB: pado_power_ranger
+  #     POSTGRES_USER: ${POSTGRES_USER:-postgres}
+  #     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Please set POSTGRES_PASSWORD in .env}
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+
+  # Uncomment to add Redis
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: pado_power_ranger-redis
+  #   restart: unless-stopped
+  #   ports:
+  #     - "6379:6379"
+  #   volumes:
+  #     - redis_data:/data
+
+# Uncomment if using PostgreSQL or Redis
+# volumes:
+#   postgres_data:
+#   redis_data:
